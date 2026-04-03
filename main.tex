@@ -1,0 +1,332 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The Legrand Orange Book
+% LaTeX Template
+% Version 2.4 (26/09/2018)
+%
+% This template was downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Mathias Legrand (legrand.mathias@gmail.com) with modifications by:
+% Vel (vel@latextemplates.com)
+% Cyann Plard (https://github.com/CyannPlard/template_graphical_thesis)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+% Compiling this template:
+% This template uses biber for its bibliography and makeindex for its index.
+% When you first open the template, compile it from the command line with the 
+% commands below to make sure your LaTeX distribution is configured correctly:
+%
+% 1) pdflatex main
+% 2) makeindex main.idx -s StyleInd.ist [OPTIONAL: only if there's an index at the end]
+% 3) biber main
+% 4) pdflatex main x 2
+%
+% After this, when you wish to update the bibliography/index use the appropriate
+% command above and make sure to compile with pdflatex several times 
+% afterwards to propagate your changes to the document.
+%
+% This template also uses a number of packages which may need to be
+% updated to the newest versions for the template to compile. It is strongly
+% recommended you update your LaTeX distribution if you have any
+% compilation errors.
+%
+% Important note:
+% Chapter heading images should have a 2:1 width:height ratio,
+% e.g. 920px width and 460px height.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[11pt,fleqn]{book} % Default font size and left-justified equations
+
+\usepackage{pdflscape}
+
+\input{structure.tex} % Insert the commands.tex file which contains the majority of the structure behind the template
+
+% includes acronyms inventory and shortcuts %
+\usepackage{ThesisPkg}
+% \input{ThesisPkg.tex} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\hypersetup{pdftitle={Title},pdfauthor={Author}} % Uncomment and fill out to include PDF metadata for the author and title of the book
+
+%----------------------------------------------------------------------------------------
+
+\newcommand{\myfig}[1]{\ref{#1}}
+
+\usepackage{multicol}
+%\usepackage{mhchem}
+\usepackage[version=4]{mhchem}
+\usepackage{systeme}
+\usepackage[customcolors,shade]{hf-tikz}
+\usepackage{float}
+
+\usepackage{bookmark}
+
+
+\usepackage{bm}
+\usepackage{cancel}
+\usepackage{esvect}
+\usepackage{tocvsec2}
+\usepackage{hyperref}
+\usepackage{mhchem}
+\usepackage{rotating}
+\usepackage{tablefootnote}
+%hyperref options, no border and url colors
+% \hypersetup{%
+%     %pdfborder = {0 0 0},
+%     colorlinks=false,
+% citecolor=MyPurple,
+% %equationcolor=MyNicePurple
+% }
+\usepackage{ragged2e}
+
+\usepackage{array, makecell}
+\usepackage{stackengine}
+
+\usepackage{cellspace}
+%\setlength\cellspacetoplimit{4pt}
+%\setlength\cellspacebottomlimit{4pt}
+%\addparagraphcolumntypes{X}
+
+\usepackage{rotating}
+\usepackage{diagbox}
+\usepackage{tabularx}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+%\newcolumntype{X}{>{\centering\arraybackslash}X}
+%%\renewcommand{\tabularxcolumn}[1]{m{#1}}%
+%\newcolumntype{X}[1]{>{\centering\arraybackslash}p{#1}}
+%\newcolumntype{P}[2]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash \hsize=1.\hsize}X}
+\newcolumntype{Z}{>{\centering\arraybackslash \hsize=.5\hsize}X}
+\newcolumntype{W}{>{\centering\arraybackslash \hsize= 1.3\hsize}X} %terminal :  Column W is already defined probably in (/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty)
+\newcolumntype{K}{>{\centering\arraybackslash \hsize= 1.2\hsize}X}
+\newcolumntype{A}{>{\centering\arraybackslash \hsize=0.4\hsize}X}
+\newcolumntype{I}{>{\centering\arraybackslash \hsize=0.6\hsize}X}
+\newcolumntype{J}{>{\centering\arraybackslash \hsize= 1.5\hsize}X}
+\newcolumntype{M}{>{\centering\arraybackslash \hsize= 1.4\hsize}X}
+\newcolumntype{N}{>{\centering\arraybackslash \hsize= 1.1\hsize}X}
+\newcolumntype{L}{>{\centering\arraybackslash \hsize=0.9\hsize}X}
+\newcolumntype{O}{>{\centering\arraybackslash \hsize=0.8\hsize}X}
+\newcolumntype{Q}{>{\centering\arraybackslash \hsize=0.7\hsize}X}
+\newcolumntype{R}{>{\centering\arraybackslash \hsize=1.6\hsize}X}
+\newcolumntype{S}{>{\centering\arraybackslash \hsize=2\hsize}X} %terminal  Column S is already defined probably in (/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty)
+
+
+%reset ibidem
+\makeatletter
+\newcommand*{\ibidreset}{\blx@ibidreset}
+\makeatother
+
+%skyfact, pythia
+\newcommand{\SF}{\texttt{SkyFACT}}
+\newcommand{\Pythia}{\texttt{PYTHIA}}
+\newcommand{\CLUMPY}{\texttt{CLUMPY}}
+\newcommand{\Python}{\texttt{Python}}
+\newcommand{\PA}{\texttt{ParisAnalysis}}
+\newcommand{\ST}{\texttt{ScienceTools}}
+
+
+\usepackage{wasysym}
+\usepackage{accents}
+\newlength{\dhatheight}
+\newcommand{\doublehat}[1]{%
+    \settoheight{\dhatheight}{\ensuremath{\hat{#1}}}%
+    %\addtolength{\dhatheight}{-0.05ex}%
+    \hat{\vphantom{\rule{1pt}{\dhatheight}}%
+    \smash{\hat{#1}}}}
+    
+    \usepackage{mathptmx}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+%    
+%    
+  \usepackage[toc,page]{appendix}
+  
+  
+
+    \usepackage{scalerel,stackengine}
+\stackMath
+\newcommand\reallywidehat[1]{%
+\savestack{\tmpbox}{\stretchto{%
+  \scaleto{%
+    \scalerel*[\widthof{\ensuremath{#1}}]{\kern-.6pt\bigwedge\kern-.6pt}%
+    {\rule[-\textheight/2]{1ex}{\textheight}}%WIDTH-LIMITED BIG WEDGE
+  }{\textheight}% 
+}{0.5ex}}%
+\stackon[1pt]{#1}{\tmpbox}%
+}
+%\parskip 1ex
+  
+  %ADDED to have a letter for the appendix part (instead of a number)
+  \appto\appendix{%
+  \renewcommand{\thepart}{\Alph{part}}% A,B,C
+  \renewcommand{\theHpart}{\Alph{part}}% for hyperref
+  \setcounter{part}{0}} %to restart with A
+
+  
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE FROM UNIVERSITY
+%----------------------------------------------------------------------------------------
+
+%my university didn't provide any LaTeX template for title page but instead a .word template.........
+\begingroup
+\thispagestyle{empty} % Suppress headers and footers on the title page
+\begin{tikzpicture}[remember picture,overlay]
+\node[inner sep=0pt] (background) at (current page.center) {\includegraphics[width=\paperwidth]{img/template/title_page_univ.pdf}};
+% % \draw (current page.center) node [fill=ocre!0!white,fill opacity=0,text opacity=0,inner sep=1cm]{\Huge\centering\bfseries\sffamily\parbox[c][][t]{\paperwidth}{\centering The Search for a Title\\[15pt] % Book title
+% %{\Large A Profound Subtitle}\\[20pt] % Subtitle
+% %{\huge Dr. John Smith}}}; % Author name
+\end{tikzpicture}
+\vfill
+\endgroup
+
+%----------------------------------------------------------------------------------------
+%	BEGINNING
+%----------------------------------------------------------------------------------------
+% \usechapterimagefalse % If you don't want to include a chapter image, use this to toggle images off - it can be enabled later with \usechapterimagetrue
+
+\input{./tex/dedication_example.tex}
+
+
+%----------------------------------------------------------------------------------------
+%	TABLE OF CONTENTS
+%----------------------------------------------------------------------------------------
+
+
+\chapterimage{img/template/chap_img_example.pdf}
+\pagestyle{empty} % Disable headers and footers for the following pages
+\ifuselinkcolor %FIX FOR TOC CHAPTERS COLOR WHEN SETTING LINKS WITH COLORS
+  {
+    \hypersetup{linkcolor=black}
+    \tableofcontents % Print the table of contents itself
+  }
+\else
+  \tableofcontents % Print the table of contents itself
+\fi
+
+% \cleardoublepage % Forces the first chapter to start on an odd page so it's on the right side of the book
+\pagestyle{fancy} % Enable headers and footers again
+
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT BODY
+%----------------------------------------------------------------------------------------
+
+\input{./tex/acknowledgments_example.tex}
+\input{./tex/introduction_example.tex}
+
+%\input{tex/example.tex}
+\input{./tex/part1_example}
+
+
+\bookmarksetup{startatroot}
+\addtocontents{toc}{\bigskip}
+
+\stopcontents
+
+%----------------------------------------------------------------------------------------
+%	END: CONCLUSION
+%----------------------------------------------------------------------------------------
+
+
+\input{./tex/conclusion_example}
+
+%----------------------------------------------------------------------------------------
+%	LIST OF PUBLICATIONS
+%----------------------------------------------------------------------------------------
+
+\include{./tex/publications_example}
+
+%----------------------------------------------------------------------------------------
+%	LIST OF ACRONYMS
+%----------------------------------------------------------------------------------------
+
+\include{./tex/acronyms_example}
+% \usechapterimagefalse 
+
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+
+\chapterimage{img/template/chap_img_example.pdf}
+\chapter*{Bibliography} \index{Bibliography}
+\addcontentsline{toc}{chapter}{\textcolor{ocre}{Bibliography}} % Add a Bibliography heading to the table of contents
+\markboth{\sffamily\normalsize\bfseries Bibliography}{}
+
+\section*{Articles}
+\addcontentsline{toc}{section}{Articles}
+\printbibliography[heading=bibempty, filter=papers] %custom filter so that article & proceedings at same time
+
+% \section*{Articles}
+% \addcontentsline{toc}{section}{Articles}
+% \printbibliography[heading=bibempty, type=article]
+
+% \section*{Actes de conférence}
+% \addcontentsline{toc}{section}{Actes de conférence}
+% \printbibliography[heading=bibempty,type=inproceedings]
+
+\section*{Thesis}
+\addcontentsline{toc}{section}{Thesis}
+\printbibliography[type=thesis, heading=bibempty]
+
+\section*{Books}
+\addcontentsline{toc}{section}{Books}
+\printbibliography[heading=bibempty,type=book]
+
+\section*{Softwares}
+\addcontentsline{toc}{section}{Softwares}
+\printbibliography[heading=bibempty,type=software]
+
+\section*{Online}
+\addcontentsline{toc}{section}{Online}
+\printbibliography[heading=bibempty,type=online]
+
+\section*{Custom}
+\addcontentsline{toc}{section}{Custom}
+\printbibliography[keyword=custom, heading=bibempty]
+
+% \section*{Others}
+% \addcontentsline{toc}{section}{Others}
+% \printbibliography[heading=bibempty,type=misc]
+
+
+%----------------------------------------------------------------------------------------
+%	COLOPHON
+%----------------------------------------------------------------------------------------
+
+\cleardoublepage%
+\include{./tex/colophon}%
+
+
+%----------------------------------------------------------------------------------------
+%	ANNEXES
+%----------------------------------------------------------------------------------------
+
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\part[Annexes]{\textsc{Annex}}
+\renewcommand\chaptername{Annex}
+\input{./tex/annex/anx1_example.tex}
+
+
+%----------------------------------------------------------------------------------------
+%	SUMMARY
+%----------------------------------------------------------------------------------------
+
+\input{./tex/summary_example}
+
+
+\
+\end{document}
+

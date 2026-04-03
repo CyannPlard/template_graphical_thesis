@@ -1,0 +1,372 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Extension of LaTeX template
+%% Adapted by Cyann Plard from the template 
+% of Jean-Philippe Lenain, modified
+% by Guillaume Grolleron, itself from the 
+% memoir class of Peter Wilson
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\usepackage[percent]{overpic}
+
+\usepackage{xspace}   
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% New commands for ACRONYMS, acronyms are defined in acronyms.tex
+% ================================================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\usepackage{relsize}  % to be used together with the 'smaller' option of the acronym package
+\usepackage[printonlyused]{acronym}%,smaller]
+
+\newcommand\ntt{\ac{NTT}\xspace}%
+\newcommand\ta{\ac{TA}\xspace}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Taken from aa.cls:
+\def\arxivprefixe{arXiv}
+\def\arxivprefixesep{:}
+\def\arxiv#1{%
+{\texttt{\arxivprefixe\arxivprefixesep\ignorespaces#1}}%
+}
+\newcommand{\eprint}[2][]{%
+{\texttt{\if!#1!#2\else#1\arxivprefixesep\ignorespaces#2\fi}}%
+}
+
+%%%%%%%%%%% BIBLIOGRAPHY & CITATION %%%%%%%%%%%%%%%%
+
+
+%delete some fields of bibliography items:
+\AtEveryBibitem{\clearfield{language}}
+\AtEveryBibitem{\clearfield{urldate}}
+\AtEveryBibitem{\clearfield{file}}
+\AtEveryBibitem{\clearfield{month}}
+\AtEveryBibitem{\clearfield{day}}
+
+%debug:
+%\typeout{biblatex is using language: \languagename}
+%for an unknown reason, in bibliography there is still "In: {journal}" instade of "Dans :" when language is set to french so I just delete it (could be replaced manually tho):
+\DefineBibliographyStrings{french}{
+	in = {},
+}
+
+
+% use with natbib=true :
+% \cite{refname} = \citealp{refname} = \citealt{refname}
+% \parencite{refname} = \citep{refname}
+% \textcite{refname} = \citet{refname}
+% \citeauthor{refname}
+% \citeauthor*{refname}
+% \citeyear{refname}
+% \citeyearpar{refname}
+% \citen{refname}
+
+\DeclareNameAlias{author}{family-given}
+
+%\renewcommand*{\multinamedelim}{{{\color{red!80!black}\addsemicolon\addspace}}} %https://tex.stackexchange.com/questions/248915/biblatex-in-bibliography-first-authors-last-name-comes-first-other-authors
+\renewcommand*{\mkbibnamefamily}[1]{\textsc{#1}}
+
+\defbibfilter{papers}{%
+  type=article
+  or
+  type=inproceedings
+}
+
+\addbibresource{bibliography_example.bib} % BibTeX bibliography file
+\defbibheading{bibempty}{}
+
+
+%%%% to change the "backref = True" display
+\ifx\templang\langfrench
+    \renewbibmacro*{pageref}{%
+\iflistundef{pageref}
+    {}
+    {\printtext[parens]{%
+	\ifnumgreater{\value{pageref}}{1}
+		{citée pages~\printlist[pageref]{pageref}}
+		{citée page~\printlist[pageref]{pageref}}}}} 
+\fi
+
+%%% to make the bib link to reference on the whole citation and not only on the year (biblatex basic design)
+
+\let\citet\relax %removes warning biblatex package about redefining
+\let\citep\relax %removes warning biblatex package about redefining
+
+\DeclareCiteCommand{\citet}
+	{\usebibmacro{prenote}}
+	{\bibhyperref{\printnames{labelname}~(\printdate\printfield{extradate})}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+% \DeclareCiteCommand{\citep} %with brackets
+%   {\usebibmacro{prenote}\bibopenbracket}
+%   {\bibhyperref{\printnames{labelname},~\printdate}}
+%   {\multicitedelim}
+%   {\bibclosebracket\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\citep} %with paranthesis
+	{\usebibmacro{prenote}\textnormal{~(}}
+	{\bibhyperref{\printnames{labelname}, \printdate\printfield{extradate}}}
+	{\multicitedelim}
+	{\textnormal{)}\usebibmacro{postnote}}
+
+
+% \DeclareCiteCommand{\citen} %name of publication in italic
+% {\usebibmacro{prenote}}
+% {\bibhyperref{\og~\printfield{title}~\fg~(\printdate)}}
+% {\multicitedelim}
+% {\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\citen} 
+	{\usebibmacro{prenote}}
+	{\bibhyperref{\printtext[normalfont]{\printfield{title}}}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\citeny} 
+	{\usebibmacro{prenote}}
+	{\bibhyperref{\printtext[normalfont]{\printfield{title}}~(\printdate\printfield{extradate})}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\citey} 
+	{\usebibmacro{prenote}}
+	{\bibhyperref{\printdate\printfield{extradate}}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\citeya} 
+	{\usebibmacro{prenote}}
+	{\bibhyperref{\printdate\printfield{extradate}~(\printnames{labelname})}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+\DeclareCiteCommand{\citesp}
+	{\usebibmacro{prenote}\textnormal{~(}}
+	{\bibhyperref{\printnames{labelname}, \printdate\printfield{extradate}}}
+	{\multicitedelim}
+	{\textnormal{)}\usebibmacro{postnote}}
+
+	\DeclareMultiCiteCommand{\citesp} % no mkbibparens here
+	{\citesp}{\multicitedelim}
+
+\DeclareCiteCommand{\citea} 
+	{\usebibmacro{prenote}}
+	{\bibhyperref{\printnames{labelname}}}
+	{\multicitedelim}
+	{\usebibmacro{postnote}}
+
+
+\DeclareMultiCiteCommand{\citesp} % no mkbibparens here
+	{\citesp}{\multicitedelim}
+
+
+%%%%%%%%%%% CITATION BEGINNING SECTION %%%%%%%%%%%
+
+\usepackage{xparse}
+\usepackage{expl3}
+
+% \ExplSyntaxOn
+% \NewDocumentCommand{\sourcelectures}{m}{
+%     \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+%     \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} = {1}
+%     {
+%         Cette~section~se~base~sur~:\citet{\seq_item:Nn \l_tmpa_seq {1}}.
+%     }
+%     {
+%         \tl_clear:N \l_tmpa_tl
+%         \int_step_inline:nnnn {1} {1} {\seq_count:N \l_tmpa_seq - 1} {
+%         \tl_put_right:Nx \l_tmpa_tl { \citet{\seq_item:Nn \l_tmpa_seq {##1}},~ }
+%         }
+%         \tl_put_right:Nx \l_tmpa_tl { et~\citet{\seq_item:Nn \l_tmpa_seq {\seq_count:N \l_tmpa_seq}} }
+%         Cette~section~se~base~sur~les~sources~suivantes~:\tl_use:N \l_tmpa_tl.
+%     }
+%     }
+% \ExplSyntaxOff
+
+
+\ExplSyntaxOn
+\ifx\templang\langfrench
+    \NewDocumentCommand{\sourcelectures}{m}{
+        \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+        \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} = {1}
+        {
+            \emph{Cette~section~s'appuie~sur~:~}\citet{\seq_item:Nn \l_tmpa_seq {1}}.\par\vspace{\baselineskip}
+        }
+        {
+            \tl_clear:N \l_tmpa_tl
+            \int_step_inline:nnnn {1} {1} {\seq_count:N \l_tmpa_seq - 1} {
+            \tl_put_right:Nx \l_tmpa_tl {\space\citet{\seq_item:Nn \l_tmpa_seq {##1}},\space}
+            }
+            \tl_put_right:Nx \l_tmpa_tl {et\space\citet{\seq_item:Nn \l_tmpa_seq {\seq_count:N \l_tmpa_seq}} }
+            \emph{Cette~section~s'appuie~sur~les~ressources~suivantes~:}\tl_use:N \l_tmpa_tl.\par\vspace{\baselineskip}
+        }
+    }
+    \NewDocumentCommand{\sourcelecturesmore}{m}{
+        \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+        \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} = {1}
+        {
+            % \emph{Cette~section~s'appuie~également~sur~:\space}\citet{\seq_item:Nn \l_tmpa_seq {1}}.\par\vspace{\baselineskip}
+            \emph{Cette~section~s'appuie~également~sur~:\space}\citet{\seq_item:Nn \l_tmpa_seq {1}}.\par\vspace{\baselineskip}
+        }
+        {
+            \tl_clear:N \l_tmpa_tl
+            \int_step_inline:nnnn {1} {1} {\seq_count:N \l_tmpa_seq - 1} {
+            \tl_put_right:Nx \l_tmpa_tl {\space\citet{\seq_item:Nn \l_tmpa_seq {##1}},\space}
+            }
+            \tl_put_right:Nx \l_tmpa_tl {et\space\citet{\seq_item:Nn \l_tmpa_seq {\seq_count:N \l_tmpa_seq}} }
+            \emph{Cette~section~s'appuie~également~sur~les~ressources~suivantes~:~}\tl_use:N \l_tmpa_tl.\par\vspace{\baselineskip}
+        }
+    }
+\else
+    \NewDocumentCommand{\sourcelectures}{m}{
+        \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+        \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} = {1}
+        {
+            \emph{This~section~benefits~from~readings:~}\citet{\seq_item:Nn \l_tmpa_seq {1}}.\par\vspace{\baselineskip}
+        }
+        {
+            \tl_clear:N \l_tmpa_tl
+            \int_step_inline:nnnn {1} {1} {\seq_count:N \l_tmpa_seq - 1} {
+            \tl_put_right:Nx \l_tmpa_tl {\space\citet{\seq_item:Nn \l_tmpa_seq {##1}},\space}
+            }
+            \tl_put_right:Nx \l_tmpa_tl {and\space\citet{\seq_item:Nn \l_tmpa_seq {\seq_count:N \l_tmpa_seq}} }
+            \emph{This~section~benefits~from~readings:~}\citet{\seq_item:Nn \l_tmpa_seq {1}}.\par\vspace{\baselineskip}
+        }
+    }
+    \NewDocumentCommand{\sourcelecturesmore}{m}{
+        \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+        \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} = {1}
+        {
+            \emph{This~section~also~benefits~from~readings:\space}\citet{\seq_item:Nn \l_tmpa_seq {1}}.\par\vspace{\baselineskip}
+        }
+        {
+            \tl_clear:N \l_tmpa_tl
+            \int_step_inline:nnnn {1} {1} {\seq_count:N \l_tmpa_seq - 1} {
+            \tl_put_right:Nx \l_tmpa_tl {\space\citet{\seq_item:Nn \l_tmpa_seq {##1}},\space}
+            }
+            \tl_put_right:Nx \l_tmpa_tl {and\space\citet{\seq_item:Nn \l_tmpa_seq {\seq_count:N \l_tmpa_seq}} }
+            \emph{This~section~also~benefits~from~readings:~}\tl_use:N \l_tmpa_tl.\par\vspace{\baselineskip}
+        }
+    }
+\fi
+\ExplSyntaxOff
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TECHNICAL
+% ================================================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\figref}[1]{figure~\ref{#1}}
+\newcommand{\tableref}[1]{table~\ref{#1}}
+\newcommand{\eqqref}[1]{équation~\ref{#1}}
+\newcommand{\secref}[1]{section~\ref{#1}}
+
+\ifx\templang\langfrench
+    \newcommand{\guil}[1]{\og~#1~\fg} %only if \usepackage[french]{babel} in structure.tex
+\else
+    \newcommand{\guil}[1]{«~#1~»} %need to load inputenc/fontenc in structure.tex
+\fi
+
+\newcommand{\siec}[1]{\textsc{#1}$^e$}
+
+% \newcommand{\publicationelement}[6]{%
+%     \noindent\textbf{#1}\\ % title
+%     (#2)\\ % corresponding author out of #
+%     #3 \textit{#4}, #5.\\ % Published in italic{journal} page
+%     %DOI: #6. arXiv: #7.\\ % DOI and arXiv
+%     #6.
+%     \vfil
+% }
+
+\newcounter{publication}
+\newcommand{\publicationelement}[7][]{%
+    \refstepcounter{publication}% makes the counter referenceable
+    \noindent\textbf{#2}\label{#1}\\ % title + label (if given)
+    (#3)\\ % corresponding author out of #
+    #4 \textit{#5}, #6.\\ % Published in italic{journal} page
+    #7.
+    \vspace{1em}
+}
+
+
+
+\newcommand\ensuretext[1]{\ensuremath{\text{#1}}}%
+
+%\renewcommand*{\citep}[3][][]{\citepads[#1][#2]{#3}}%
+%\renewcommand*{\citet}[1]{\citetads{#1}}%
+
+\newcommand\colmb[1]{\ensuremath{{\color[HTML]{009ecb}#1}}}
+\newcommand\colmbt[1]{\ensuretext{{\color[HTML]{009ecb}#1}}}
+
+\newcommand\undert[1]{\underline{\smash{#1}}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% UNITS
+% ================================================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand\stev{\ensuretext{s\,TeV$^{-1}$}\xspace}%
+\newcommand\stevde{\ensuretext{s\,TeV$^{-2}$}\xspace}%
+\newcommand\stevn{\ensuretext{s\,TeV$^{-n}$}\xspace}%
+\newcommand\ms{\ensuretext{m\,s$^{-1}$}\xspace}%
+\newcommand\kms{\ensuretext{km\,s$^{-1}$}}%
+\newcommand\ergcms{\ensuretext{erg\,cm$^{-2}$\,s$^{-1}$}}%
+\newcommand\ergs{\ensuretext{erg\,s$^{-1}$}}%
+\newcommand\tevcms{\ensuretext{TeV\,cm$^{-2}$\,s$^{-1}$\xspace}}%
+\newcommand\cmstev{\ensuretext{cm$^{-2}$\,s$^{-1}$\,TeV$^{-1}$}}%
+\newcommand\cms{\ensuretext{cm$^{-2}$\,s$^{-1}$}}%
+\newcommand\scm{\ensuretext{s$^{-1}$\,cm$^{-2}$}}%
+\newcommand\Msun{\ensuremath{M_\odot}}%
+%\newcommand\Msun{%
+%  \TextOrMath{$M_\odot$}{M_\odot}}%
+\newcommand\MBH{\ensuremath{M_\mathrm{BH}}\xspace}%
+%\newcommand\MBH{%
+%\TextOrMath{$M$_{BH}}{M_\mathrm{BH}}}%
+
+% Taken from A&A class 'aa.cls'
+% =============================
+\newcommand\degr{$^\circ$\xspace}%
+\newcommand\arcmin{\hbox{$^\prime$}}
+\newcommand\arcsec{\hbox{$^{\prime\prime}$}}
+\newcommand\fd{\hbox{$.\!\!^\mathrm{d}$}}
+\newcommand\fh{\hbox{$.\!\!^\mathrm{h}$}}
+\newcommand\fm{\hbox{$.\!\!^\mathrm{m}$}}
+\newcommand\fs{\hbox{$.\!\!^\mathrm{s}$}}
+\newcommand\fdg{\hbox{$.\!\!^\circ$}}
+\newcommand\farcm{\hbox{$.\mkern-4mu^\prime$}}
+\newcommand\farcs{\hbox{$.\!\!^{\prime\prime}$}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CODE LINKS
+% ================================================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand\python{\href{https://www.python.org/}{\textsc{Python}}\xspace}
+\newcommand\scipy{\href{https://scipy.org/}{\textsc{SciPy}}\xspace}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% KEY WORDS
+% ================================================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcommand\eqg{\ensuremath{E_\text{QG}}\xspace}%
+\newcommand\boxex{\hyperref[box:ex_box]{Box example}\xspace}
+\newcommand\newntt{new-\ac{NTT}\xspace}%
+
+\newcommand\ie{\textit{i.e.}}%
+\newcommand\etal{\textit{et~al.}}%
+\newcommand\credits[1]{{\scriptsize Credits: #1}}%
+\newcommand\from[1]{\scriptsize From #1}%
+\newcommand\myc[1]{\textbf{[NOTE: #1]}} % my comment
+
+\newcommand\cad{c'est-à-dire\xspace}
+\newcommand\auj{aujourd'hui\xspace}
+\newcommand\vlum{vitesse de la lumière\xspace}

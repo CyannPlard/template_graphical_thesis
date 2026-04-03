@@ -1,0 +1,17 @@
+*.out
+*.aux
+*.bbl
+*.bcf
+*.fdb_latexmk
+*.fls
+*.ilg
+*.ind
+*.log
+*.ptc
+*.run.xml
+*.synctex.gz
+*.toc
+*.blg
+*.xcf
+*.idx
+*.pdf
